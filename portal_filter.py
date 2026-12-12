@@ -24,6 +24,7 @@ Conflict-Free Interactive Hand Gestures:
      - Single-pass Cyber Green HUD without text ghosting.
 """
 
+import argparse
 import math
 import platform
 import sys
@@ -899,34 +900,43 @@ class PortalFilterApp:
 # ─────────────────────────────────────────────────────────────────────────────
 
 if __name__ == "__main__":
-    cameras = PortalFilterApp.detect_cameras(max_index=6)
+    parser = argparse.ArgumentParser(description="RETROLENS AR")
+    parser.add_argument("--camera", type=int, default=None, help="Camera index to open directly")
+    parser.add_argument("--width", type=int, default=1280, help="Camera width (default: 1280)")
+    parser.add_argument("--height", type=int, default=720, help="Camera height (default: 720)")
+    args = parser.parse_args()
 
-    if not cameras:
-        print("\n[ERROR] No camera detected!")
-        print("        Make sure your webcam is connected and drivers are installed.")
-        raise SystemExit(1)
-
-    print("\n" + "=" * 50)
-    print("  Available Cameras:")
-    print("  " + "-" * 46)
-    for cam in cameras:
-        print(f"  [{cam['index']}]  Camera index {cam['index']}  ({cam['width']}x{cam['height']})")
-    print("=" * 50)
-
-    if len(cameras) == 1:
-        chosen = cameras[0]["index"]
-        print(f"\n[INFO] Single camera detected, automatically using index {chosen}.")
+    if args.camera is not None:
+        chosen = args.camera
     else:
-        valid_indices = [cam["index"] for cam in cameras]
-        while True:
-            try:
-                raw = input(f"\nSelect camera index {valid_indices}: ").strip()
-                chosen = int(raw)
-                if chosen in valid_indices:
-                    break
-                print(f"  [!] Invalid index. Choose one of {valid_indices}.")
-            except ValueError:
-                print("  [!] Please enter a valid number.")
+        cameras = PortalFilterApp.detect_cameras(max_index=6)
 
-    app = PortalFilterApp(camera_index=chosen)
+        if not cameras:
+            print("\n[ERROR] No camera detected!")
+            print("        Make sure your webcam is connected and drivers are installed.")
+            raise SystemExit(1)
+
+        print("\n" + "=" * 50)
+        print("  Available Cameras:")
+        print("  " + "-" * 46)
+        for cam in cameras:
+            print(f"  [{cam['index']}]  Camera index {cam['index']}  ({cam['width']}x{cam['height']})")
+        print("=" * 50)
+
+        if len(cameras) == 1:
+            chosen = cameras[0]["index"]
+            print(f"\n[INFO] Single camera detected, automatically using index {chosen}.")
+        else:
+            valid_indices = [cam["index"] for cam in cameras]
+            while True:
+                try:
+                    raw = input(f"\nSelect camera index {valid_indices}: ").strip()
+                    chosen = int(raw)
+                    if chosen in valid_indices:
+                        break
+                    print(f"  [!] Invalid index. Choose one of {valid_indices}.")
+                except ValueError:
+                    print("  [!] Please enter a valid number.")
+
+    app = PortalFilterApp(camera_index=chosen, resolution=(args.width, args.height))
     app.run()

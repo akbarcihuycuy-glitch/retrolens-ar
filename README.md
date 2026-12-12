@@ -57,3 +57,9 @@ Contributions are welcome! Please read the [Contributing Guidelines](CONTRIBUTIN
 ```bash
 git clone [https://github.com/akbarcihuycuy-glitch/retrolens-ar.git](https://github.com/akbarcihuycuy-glitch/retrolens-ar.git)
 cd retrolens-ar
+```
+
+### 2. CLI Options (Optional)
+```bash
+python portal_filter.py --camera 0 --width 1280 --height 720
+```
