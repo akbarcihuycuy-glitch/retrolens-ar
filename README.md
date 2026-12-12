@@ -38,6 +38,9 @@ An interactive, real-time Augmented Reality (AR) system built with Python, OpenC
    - Native Windows Media Foundation (MSMF) capture with DirectShow fallback (`30–60 FPS`, MJPG).
    - Single-pass Cyber Green HUD rendering without text ghosting.
 
+ ## 🤝 Contributing
+
+Contributions are welcome! Please read the [Contributing Guidelines](CONTRIBUTING.md) before submitting a Pull Request, or check out our [open issues](https://github.com/akbarcihuycuy-glitch/retrolens-ar/issues) (especially those labeled `good first issue`) to get started.
 ---
 
 ## 📋 Prerequisites
