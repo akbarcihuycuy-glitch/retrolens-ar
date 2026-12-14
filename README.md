@@ -57,3 +57,18 @@ Contributions are welcome! Please read the [Contributing Guidelines](CONTRIBUTIN
 ```bash
 git clone [https://github.com/akbarcihuycuy-glitch/retrolens-ar.git](https://github.com/akbarcihuycuy-glitch/retrolens-ar.git)
 cd retrolens-ar
+```
+
+---
+
+## 📁 Project Structure
+
+```text
+retrolens/
+├── __init__.py       # Package exports
+├── config.py         # Constants, landmark indices, colors, filter list
+├── filters.py        # FilterEngine
+├── effects.py        # ShockwaveTransition, EMAFilter, HUD drawing helpers
+└── app.py            # PortalFilterApp, camera setup, and main() loop
+portal_filter.py      # Thin entry point keeping backward compatibility
+```
